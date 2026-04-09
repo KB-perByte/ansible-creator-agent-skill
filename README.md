@@ -22,7 +22,42 @@ pip install ansible-creator
 # or: uv tool install ansible-creator
 ```
 
+If you are hacking on the **ansible-creator** Python repo itself, from that repo root:
+
+```bash
+uv run ansible-creator --version
+uv run ansible-creator init collection mynamespace.mycollection /tmp/my-collection --overwrite --no-ansi
+```
+
+**Flag placement:** options such as `--no-ansi`, `--log-file`, and `--overwrite` are registered on each **leaf** subcommand (for example `init collection`), not before `init`. Use `ansible-creator init collection … [path] [options]`, not `ansible-creator -na init …`.
+
 Official docs: [ansible-creator documentation](https://ansible.readthedocs.io/projects/creator/).
+
+## Publish this repo to GitHub
+
+1. **Fix GitHub CLI auth** (your token was reported invalid):
+
+   ```bash
+   gh auth login -h github.com
+   ```
+
+2. **Create the remote repository and push** (from this repo root):
+
+   ```bash
+   cd /path/to/ansible-creator-agent-skill
+   gh repo create ansible-creator-agent-skill --public --source=. --remote=origin --push --description "Cursor agent skill for ansible-creator scaffolding workflows"
+   ```
+
+   If the repo already exists on GitHub empty:
+
+   ```bash
+   git remote add origin https://github.com/YOUR_USER/ansible-creator-agent-skill.git
+   git push -u origin main
+   ```
+
+3. Optional: add topics on the GitHub repo page, for example `cursor`, `ansible`, `ansible-creator`, `agent-skill`.
+
+This repository is **independent** of [ansible/ansible-creator](https://github.com/ansible/ansible-creator). To contribute changes to the CLI itself, use the Ansible project’s contribution process; this repo is only the Cursor skill markdown.
 
 ## Repository layout
 
@@ -33,4 +68,4 @@ Official docs: [ansible-creator documentation](https://ansible.readthedocs.io/pr
 
 ## License
 
-Skill text is provided under the same terms as your use of Cursor; upstream **ansible-creator** is Apache-2.0. Attribute the Ansible project when redistributing derived tooling docs.
+Skill files in this repository are licensed under **Apache-2.0** (see [LICENSE](LICENSE)). Upstream **ansible-creator** is also Apache-2.0. Attribute the Ansible project when describing behavior derived from that tool.
