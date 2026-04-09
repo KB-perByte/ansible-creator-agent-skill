@@ -2,6 +2,8 @@
 
 Source of truth for a given install: `ansible-creator schema` and leaf `--help`. This document matches the argparse tree in upstream `ansible_creator.arg_parser`.
 
+**Placement:** Common flags (`--no-ansi`, `--overwrite`, logging, `--json`, `-v`) are attached to **leaf** parsers (`init collection …`, `add resource devfile …`, etc.), not to the root parser before `init` or `add`.
+
 ## Root
 
 | Option | Notes |
